@@ -27,30 +27,41 @@
     <div class="header">
         <a class="brand" href="#home">🥬 FreshGulit</a>
 
-        <input id="search"
-               data-placeholder-en="Search fresh groceries..."
-               data-placeholder-am="ትኩስ ምርቶችን ይፈልጉ..."
-               placeholder="Search fresh groceries...">
+        <div class="search-box">
+           <input id="search"
+           data-placeholder-en="Search fresh groceries..."
+           data-placeholder-am="ትኩስ ምርቶችን ይፈልጉ..."
+           placeholder="Search fresh groceries...">
 
-        <button id="cart-btn">
+           <div id="search-suggestions" hidden></div>
+
+</div>
+        <a href="pages/cart.html">
             🛒 <span data-en="Cart" data-am="ቅርጫት">Cart</span>
             (<span id="count">0</span>)
-        </button>
+        </a>
 
-        <a href="#account" data-en="Sign in / Sign up"
+        <a href="pages/account.html"
+           data-en="Sign in / Sign up"
            data-am="ይግቡ / ይመዝገቡ">Sign in / Sign up</a>
-    </div>
+    
 
     <nav>
         <a href="#home" data-en="Home" data-am="መነሻ">Home</a>
-        
-       <a href="pages/shop.html"
-           data-en="Shop by category"
-           data-am="በምድብ ይግዙ">Shop by category</a>
-        <a href="#products" data-en="Featured products"
-           data-am="ተመራጭ ምርቶች">Featured products</a>
-        <a href="#offers" data-en="Special offers"
-           data-am="ልዩ ቅናሾች">Special offers</a>
+
+        <a href="pages/shop.html"
+           data-en="Shop" data-am="ይገብያዩ">Shop</a>
+
+        <a href="#products"
+           data-en="Featured products" data-am="ተመራጭ ምርቶች">Featured products</a>
+
+        <a href="#offers"
+           data-en="Special offers" data-am="ልዩ ቅናሾች">Special offers</a>
+
+        <a href="pages/about.html"
+           data-en="About Us" data-am="ስለ እኛ">About Us</a>
+        <a href="pages/contact.html"
+           data-en="Contact Us" data-am="ያግኙን">Contact Us</a>
     </nav>
 </header>
 
