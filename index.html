@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshGulit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">
+    <span data-en="Fresh groceries, delivered to your door. Free delivery over 500 ETB"
+          data-am="ትኩስ ሸቀጣሸቀጥ እስከ ደጅዎ! ከ500 ብር በላይ ነፃ ማድረስ">
+        Fresh groceries, delivered to your door. Free delivery over 500 ETB
+    </span>
+    <select id="language">
+        <option value="en">ENG</option>
+        <option value="am">አማር</option>
+        <option value="oro"></option>
+    </select>
+</div>
+
+<header class="container">
+    <div class="header">
+        <a class="brand" href="#home">🥬 FreshGulit</a>
+        <input id="search" data-placeholder-en="Search fresh groceries..."
+               data-placeholder-am="ትኩስ ምርቶችን ይፈልጉ..."
+               placeholder="Search fresh groceries...">
+        <button id="cart-btn">🛒 <span data-en="Cart" data-am="ቅርጫት">Cart</span> (<span id="count">0</span>)</button>
+        <a href="#account" data-en="Sign in / Sign up" data-am="ይግቡ / ይመዝገቡ">Sign in / Sign up</a>
+    </div>
+
+    <nav>
+        <a href="#home" data-en="Home" data-am="መነሻ">Home</a>
+        <a href="#categories" data-en="Shop by category" data-am="በምድብ ይግዙ">Shop by category</a>
+        <a href="#products" data-en="Featured products" data-am="ተመራጭ ምርቶች">Featured products</a>
+        <a href="#offers" data-en="Special offers" data-am="ልዩ ቅናሾች">Special offers</a>
+    </nav>
+</header>
+
+<main class="container" id="home">
+
+    <section class="hero">
+        <div>
+            <h1 data-en="Your neighborhood market, now online."
+                data-am="የሰፈርዎ ገበያ፣ አሁን በኦንላይን!">
+                Your neighborhood market, now online.
+            </h1>
+            <p data-en="Fresh groceries delivered to your door."
+               data-am="ትኩስ ሸቀጣሸቀጥ እስከ ደጅዎ።">
+                Fresh groceries delivered to your door.
+            </p>
+            <a class="primary" href="#products" data-en="Shop Now" data-am="አሁን ይግዙ">Shop Now</a>
+        </div>
+        <img src="img/main banner.jpeg" alt="Fresh groceries">
+    </section>
+
+    <section class="benefits">
+        <p>🚚 <span data-en="Delivery within 2 hours" data-am="በ2 ሰዓት ውስጥ ማድረስ">Delivery within 2 hours</span></p>
+        <p>🌱 <span data-en="Picked fresh every morning" data-am="በየማለዳው ትኩስ የሚሰበሰብ">Picked fresh every morning</span></p>
+        <p>💵 <span data-en="Pay on delivery" data-am="ሲደርስ ይክፈሉ">Pay on delivery</span></p>
+    </section>
+
+    <section id="categories">
+        <div class="categories">
+        <button class="category active"
+            data-category="All"
+            data-en="All Products"
+            data-am="ሁሉም ምርቶች">
+        All Products
+    </button>
+
+    <button class="category"
+            data-category="Produce"
+            data-en="Fruits & Vegetables"
+            data-am="ፍራፍሬና አትክልቶች">
+        Fruits & Vegetables
+    </button>
+
+    <button class="category"
+            data-category="Dairy"
+            data-en="Dairy & Eggs"
+            data-am="ወተትና እንቁላል">
+        Dairy & Eggs
+    </button>
+
+    <button class="category"
+            data-category="Meat"
+            data-en="Meat & Fish"
+            data-am="ስጋና ዓሳ">
+        Meat & Fish
+    </button>
+
+    <button class="category"
+            data-category="Bakery"
+            data-en="Bakery"
+            data-am="የዳቦ ውጤቶች">
+        Bakery
+    </button>
+
+    <button class="category"
+            data-category="Pantry"
+            data-en="Grains & Pantry"
+            data-am="እህሎችና የደረቅ ምግብ ዕቃዎች">
+        Grains & Pantry
+    </button>
+
+    <button class="category"
+            data-category="Cooking"
+            data-en="Cooking Essentials"
+            data-am="የምግብ ማብሰያ እቃዎች">
+        Cooking Essentials
+    </button>
+
+    <button class="category"
+            data-category="Drinks"
+            data-en="Drinks"
+            data-am="መጠጦች">
+        Drinks
+    </button>
+
+    <button class="category"
+            data-category="Snacks"
+            data-en="Snacks & Sweets"
+            data-am="መክሰስና ጣፋጮች">
+        Snacks & Sweets
+    </button>
+
+    <button class="category"
+            data-category="Household"
+            data-en="Household Products"
+            data-am="የቤት ዕቃዎች">
+        Household Products
+    </button>
+
+    <button class="category"
+            data-category="Personal"
+            data-en="Personal Care"
+            data-am="የግል ንፅህና ዕቃዎች">
+        Personal Care
+    </button>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 data-en="Featured Products" data-am="ተመራጭ ምርቶች">Featured Products</h2>
+
+        <div class="products" id="product-list">
+            <article class="product-card" data-category="Produce">
+                <img src="img/banana.jpeg" alt="banana">
+                <div class="product-info">
+                    <h3 data-en="banana" data-am="ሙዝ">banana</h3>
+                    <div class="product-bottom">
+                        <span class="price">80 ETB</span>
+                        <button class="add-button" data-en="+" data-am="+" data-name="banana" data-am-name="ሙዝ" data-price="80">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Produce">
+                <img src="img/Avocado.jpeg" alt="Avocado">
+                <div class="product-info">
+                    <h3 data-en="Avocado" data-am="አቮካዶ">Avocado</h3>
+                    <div class="product-bottom">
+                        <span class="price">120 ETB</span>
+                        <button class="add-button" data-en="+" data-am="+" data-name="Avocado" data-am-name="አቮካዶ" data-price="120">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Produce">
+                <img src="img/strawberry.jpeg" alt="Strawberry">
+                <div class="product-info">
+                    <h3 data-en="Strawberry" data-am="እንጆሪ">Strawberry</h3>
+                    <div class="product-bottom">
+                        <span class="price">250 ETB</span>
+                        <button class="add-button" data-name="Strawberry" data-am-name="እንጆሪ" data-price="250">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Dairy">
+                <img src="img/egg.jpeg" alt="Eggs">
+                <div class="product-info">
+                    <h3 data-en="Eggs" data-am="እንቁላል">Eggs</h3>
+                    <div class="product-bottom">
+                        <span class="price">220 ETB</span>
+                        <button class="add-button" data-name="Eggs" data-am-name="እንቁላል" data-price="220">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Pantry">
+                <img src="img/Pasta.jpeg" alt="Pasta">
+                <div class="product-info">
+                    <h3 data-en="Pasta" data-am="ፓስታ">Pasta</h3>
+                    <div class="product-bottom">
+                        <span class="price">150 ETB</span>
+                        <button class="add-button" data-name="Pasta" data-am-name="ፓስታ" data-price="150">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Dairy">
+                <img src="img/milk.jpeg" alt="Milk">
+                <div class="product-info">
+                    <h3 data-en="Milk" data-am="ወተት">Milk</h3>
+                    <div class="product-bottom">
+                        <span class="price">100 ETB</span>
+                        <button class="add-button" data-name="Milk" data-am-name="ወተት" data-price="100">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Produce">
+                <img src="img/parsely.jpeg" alt="Parsley">
+                <div class="product-info">
+                    <h3 data-en="Parsley" data-am="ፓርሲሌ">Parsley</h3>
+                    <div class="product-bottom">
+                        <span class="price">40 ETB</span>
+                        <button class="add-button" data-name="Parsley" data-am-name="ፓርሲሌ" data-price="40">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Meat">
+                <img src="img/meat.jpeg" alt="Beef">
+                <div class="product-info">
+                    <h3 data-en="Beef" data-am="የበሬ ሥጋ">Beef</h3>
+                    <div class="product-bottom">
+                        <span class="price">750 ETB</span>
+                        <button class="add-button" data-name="Beef" data-am-name="የበሬ ሥጋ" data-price="750">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Meat">
+                <img src="img/meat.jpeg" alt="Chicken">
+                <div class="product-info">
+                    <h3 data-en="Chicken" data-am="ዶሮ">Chicken</h3>
+                    <div class="product-bottom">
+                        <span class="price">450 ETB</span>
+                        <button class="add-button" data-name="Chicken" data-am-name="ዶሮ" data-price="450">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Produce">
+                <img src="img/parsely.jpeg" alt="Onions">
+                <div class="product-info">
+                    <h3 data-en="Onions" data-am="ሽንኩርት">Onions</h3>
+                    <div class="product-bottom">
+                        <span class="price">80 ETB</span>
+                        <button class="add-button" data-name="Onions" data-am-name="ሽንኩርት" data-price="80">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Produce">
+                <img src="img/parsely.jpeg" alt="Tomatoes">
+                <div class="product-info">
+                    <h3 data-en="Tomatoes" data-am="ቲማቲም">Tomatoes</h3>
+                    <div class="product-bottom">
+                        <span class="price">90 ETB</span>
+                        <button class="add-button" data-name="Tomatoes" data-am-name="ቲማቲም" data-price="90">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Bakery">
+                <img src="img/Pasta.jpeg" alt="Injera">
+                <div class="product-info">
+                    <h3 data-en="Injera" data-am="እንጀራ">Injera</h3>
+                    <div class="product-bottom">
+                        <span class="price">25 ETB</span>
+                        <button class="add-button" data-name="Injera" data-am-name="እንጀራ" data-price="25">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Pantry">
+                <img src="img/Pasta.jpeg" alt="Teff">
+                <div class="product-info">
+                    <h3 data-en="Teff" data-am="ጤፍ">Teff</h3>
+                    <div class="product-bottom">
+                        <span class="price">180 ETB</span>
+                        <button class="add-button" data-name="Teff" data-am-name="ጤፍ" data-price="180">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="Pantry">
+                <img src="img/Pasta.jpeg" alt="Berbere">
+                <div class="product-info">
+                    <h3 data-en="Berbere" data-am="በርበሬ">Berbere</h3>
+                    <div class="product-bottom">
+                        <span class="price">120 ETB</span>
+                        <button class="add-button" data-name="Berbere" data-am-name="በርበሬ" data-price="120">Add+</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="promo" id="offers">
+        <div>
+            <h2 data-en="Special Offer" data-am="ልዩ ቅናሽ">Special Offer</h2>
+            <p data-en="Get 10% off your first order." data-am="በመጀመሪያ ትዕዛዝዎ 10% ቅናሽ ያግኙ።">Get 10% off your first order.</p>
+            <p>FRESH10</p>
+            <small data-en="Valid on orders over 300 ETB. Offer ends [date]."
+                   data-am="ከ300 ብር በላይ ለሆኑ ትዕዛዞች ይሰራል። ቅናሹ [ቀን] ላይ ያበቃል።">
+                Valid on orders over 300 ETB. Offer ends [date].
+            </small>
+        </div>
+        <a class="primary" href="#products" data-en="Shop Now" data-am="አሁን ይግዙ">Shop Now</a>
+    </section>
+
+    <section class="cart" id="cart">
+        <h2 data-en="Shopping Cart" data-am="የግዢ ቅርጫት">Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3><span data-en="Total" data-am="ጠቅላላ">Total</span>: <span id="total">0</span> ETB</h3>
+        <p data-en="To order, call us or message us on Telegram."
+           data-am="ለማዘዝ ይደውሉልን ወይም በቴሌግራም ያናግሩን።">
+            To order, call us or message us on Telegram.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <h3>FreshGulit — ፍሬሽጉሊት</h3>
+    <p data-en="Fresh groceries for your neighborhood." data-am="ለአካባቢዎ ትኩስ የምግብ ምርቶች።">Fresh groceries for your neighborhood.</p>
+    <p>Call us: +251... — ይደውሉልን፦ +251...</p>
+    <p data-en="Contact Us" data-am="ያግኙን">Contact Us</p>
+    <p>© 2026 FreshGulit</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
