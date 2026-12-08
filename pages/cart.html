@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FreshGulit</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+<body>
+
+<div class="topbar">
+    <span data-en="Fresh groceries, delivered to your door. Free delivery over 500 ETB"
+          data-am="ትኩስ ሸቀጣሸቀጥ እስከ ደጅዎ! ከ500 ብር በላይ ነፃ ማድረስ">
+        Fresh groceries, delivered to your door. Free delivery over 500 ETB
+    </span>
+
+    <select id="language">
+        <option value="en">ENG</option>
+        <option value="am">አማር</option>
+    </select>
+</div>
+
+<header class="container">
+    <div class="header">
+        <a class="brand" href="../index.html#home">🥬 FreshGulit</a>
+
+        <div class="search-box">
+            <input id="search"
+                   data-placeholder-en="Search fresh groceries..."
+                   data-placeholder-am="ትኩስ ምርቶችን ይፈልጉ..."
+                   placeholder="Search fresh groceries...">
+            <div id="search-suggestions" hidden></div>
+        </div>
+
+        <a href="cart.html">
+            🛒 Cart (<span id="count">0</span>)
+        </a>
+
+        <a href="account.html"
+           data-en="Sign in / Sign up"
+           data-am="ይግቡ / ይመዝገቡ">
+            Sign in / Sign up
+        </a>
+    </div>
+
+    <nav>
+        <a href="../index.html#home" data-en="Home" data-am="መነሻ">Home</a>
+        <a href="shop.html" data-en="Shop" data-am="ይግብዩ">Shop</a>
+        <a href="../index.html#products"
+           data-en="Featured products" data-am="ተመራጭ ምርቶች">Featured products</a>
+        <a href="../index.html#offers"
+           data-en="Special offers" data-am="ልዩ ቅናሾች">Special offers</a>
+        <a href="about.html" data-en="About Us" data-am="ስለ እኛ">About Us</a>
+        <a href="contact.html" data-en="Contact Us" data-am="ያግኙን">Contact Us</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1 data-en="My Shopping Cart" data-am="የግዢ ቅርጫቴ">
+            My Shopping Cart
+        </h1>
+
+        <p data-en="Review your selected products before checkout."
+           data-am="ከመክፈልዎ በፊት የመረጧቸውን ምርቶች ይመልከቱ።">
+            Review your selected products before checkout.
+        </p>
+    </section>
+
+    <section class="cart" id="cart">
+
+        <h2 data-en="Your Items" data-am="የመረጧቸው ምርቶች">
+            Your Items
+        </h2>
+
+        <div id="cart-items">
+            <p data-en="Your cart is currently empty."
+               data-am="ቅርጫትዎ ባዶ ነው።">
+                Your cart is currently empty.
+            </p>
+        </div>
+
+        <h3>
+            <span data-en="Total:" data-am="ጠቅላላ፦">Total:</span>
+            <span id="total">0</span> ETB
+        </h3>
+
+        <button id="clear-cart"
+                data-en="Clear Cart"
+                data-am="ቅርጫቱን ባዶ አድርግ">
+            Clear Cart
+        </button>
+
+        <button type="button"
+                data-en="Proceed to Checkout"
+                data-am="ወደ ክፍያ ይቀጥሉ">
+            Proceed to Checkout
+        </button>
+
+    </section>
+
+    <p>
+        <a href="shop.html"
+           data-en="Continue Shopping"
+           data-am="ግዢዎን ይቀጥሉ">
+            Continue Shopping
+        </a>
+    </p>
+
+</main>
+
+<footer>
+    <h3>FreshGulit — ፍሬሽጉሊት</h3>
+    <p>Fresh groceries for your neighborhood.</p>
+    <p>© 2026 FreshGulit</p>
+</footer>
+
+</body>
+</html>
