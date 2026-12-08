@@ -1,143 +1,280 @@
-let lang = "en";
+
+let lang = localStorage.getItem("freshGulitLanguage") || "en";
 let category = "All";
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("freshGulitCart")) || [];
 
 const $ = (id) => document.getElementById(id);
 
 const productList = $("product-list");
+const categoryList = $("category-list");
 const categoryButtons = document.querySelectorAll(".category");
 const products = document.querySelectorAll(".product-card");
+const search = $("search");
+const suggestions = $("search-suggestions");
+
+function saveCart() {
+    localStorage.setItem("freshGulitCart", JSON.stringify(cart));
+}
 
 function showProducts() {
-    const search = $("search").value.toLowerCase().trim();
+    if (!search || products.length === 0) return;
+
+    const value = search.value.toLowerCase().trim();
     let visibleCount = 0;
 
     products.forEach((product) => {
         const name = product.querySelector("h3");
-        const englishName = name.dataset.en.toLowerCase();
-        const amharicName = name.dataset.am || "";
+        const english = (name?.dataset.en || "").toLowerCase();
+        const amharic = name?.dataset.am || "";
 
         const matchesCategory =
             category === "All" ||
             product.dataset.category === category;
 
         const matchesSearch =
-            englishName.includes(search) ||
-            amharicName.includes(search);
+            english.includes(value) || amharic.includes(value);
 
         product.hidden = !(matchesCategory && matchesSearch);
 
-        if (!product.hidden) {
-            visibleCount++;
+        if (!product.hidden) visibleCount++;
+    });
+
+    const noResults = $("no-results");
+
+    if (noResults) {
+        noResults.hidden = visibleCount > 0;
+    }
+}
+
+function showSuggestions() {
+    if (!search || !suggestions) return;
+
+    const value = search.value.toLowerCase().trim();
+    suggestions.innerHTML = "";
+
+    if (!value) {
+        suggestions.hidden = true;
+        return;
+    }
+
+    products.forEach((product) => {
+        const name = product.querySelector("h3");
+        const english = name?.dataset.en || "";
+        const amharic = name?.dataset.am || "";
+
+        if (
+            english.toLowerCase().includes(value) ||
+            amharic.includes(value)
+        ) {
+            const item = document.createElement("div");
+            item.className = "search-suggestion";
+
+            const image = document.createElement("img");
+            image.src = product.querySelector("img")?.src || "";
+            image.alt = english;
+
+            const text = document.createElement("span");
+            text.textContent = lang === "am" ? amharic : english;
+
+            item.append(image, text);
+
+            item.addEventListener("click", () => {
+                search.value = english;
+                showProducts();
+                suggestions.hidden = true;
+
+                const section = $("products");
+
+                if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                }
+            });
+
+            suggestions.appendChild(item);
         }
     });
 
-    $("no-results").hidden = visibleCount > 0;
+    if (
+        "special offer".includes(value) ||
+        "offer".includes(value) ||
+        "fresh10".includes(value)
+    ) {
+        const offer = document.createElement("div");
+        offer.className = "search-suggestion";
+        offer.textContent =
+            lang === "am" ? "ልዩ ቅናሽ" : "Special Offer";
+
+        offer.addEventListener("click", () => {
+            suggestions.hidden = true;
+
+            const section = $("offers");
+
+            if (section) {
+                section.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+
+        suggestions.appendChild(offer);
+    }
+
+    suggestions.hidden = suggestions.children.length === 0;
 }
 
 function showCart() {
     const cartItems = $("cart-items");
 
-    if (cart.length === 0) {
-        cartItems.textContent =
-            lang === "en"
-                ? "Your cart is empty."
-                : "ቅርጫትዎ ባዶ ነው።";
-    } else {
+    if (cartItems) {
         cartItems.innerHTML = "";
 
-        cart.forEach((product, index) => {
-            const row = document.createElement("div");
-            row.className = "cart-row";
+        if (cart.length === 0) {
+            cartItems.textContent =
+                lang === "en"
+                    ? "Your cart is empty."
+                    : "ቅርጫትዎ ባዶ ነው።";
+        } else {
+            cart.forEach((product, index) => {
+                const row = document.createElement("div");
+                row.className = "cart-row";
 
-            const name = document.createElement("span");
-            name.textContent =
-                lang === "en" ? product.name : product.am;
+                const name = document.createElement("span");
+                name.textContent =
+                    lang === "am" ? product.am : product.name;
 
-            const price = document.createElement("span");
-            price.textContent = product.price + " ETB";
+                const price = document.createElement("span");
+                price.textContent = product.price + " ETB";
 
-            const removeButton = document.createElement("button");
-            removeButton.textContent = "×";
-            removeButton.setAttribute("aria-label", "Remove " + product.name);
-            removeButton.addEventListener("click", () => {
-                cart.splice(index, 1);
-                showCart();
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "×";
+
+                removeButton.addEventListener("click", () => {
+                    cart.splice(index, 1);
+                    saveCart();
+                    showCart();
+                });
+
+                row.append(name, price, removeButton);
+                cartItems.appendChild(row);
             });
-
-            row.append(name, price, removeButton);
-            cartItems.appendChild(row);
-        });
+        }
     }
 
-    $("count").textContent = cart.length;
+    const count = $("count");
+    if (count) count.textContent = cart.length;
 
     const total = cart.reduce(
-        (sum, product) => sum + product.price,
+        (sum, product) => sum + Number(product.price),
         0
     );
 
-    $("total").textContent = total;
+    const totalElement = $("total");
+    if (totalElement) totalElement.textContent = total;
 }
 
 function updateLanguage() {
     document.querySelectorAll("[data-en]").forEach((element) => {
-        element.textContent = element.dataset[lang];
+        element.textContent =
+            lang === "am"
+                ? element.dataset.am || element.dataset.en
+                : element.dataset.en;
     });
 
-    $("search").placeholder =
-        lang === "en"
-            ? $("search").dataset.placeholderEn
-            : $("search").dataset.placeholderAm;
+    if (search) {
+        search.placeholder =
+            lang === "am"
+                ? search.dataset.placeholderAm || "ትኩስ ምርቶችን ይፈልጉ..."
+                : search.dataset.placeholderEn || "Search fresh groceries...";
+    }
 
     showProducts();
     showCart();
 }
-$("language").addEventListener("change", (event) => {
-    lang = event.target.value;
-    updateLanguage();
-});
 
-$("search").addEventListener("input", showProducts);
+const language = $("language");
 
-$("category-list").addEventListener("click", (event) => {
-    const button = event.target.closest(".category");
+if (language) {
+    language.value = lang;
 
-    if (!button) return;
-
-    category = button.dataset.category;
-
-    categoryButtons.forEach((item) => {
-        item.classList.toggle("active", item === button);
+    language.addEventListener("change", (event) => {
+        lang = event.target.value;
+        localStorage.setItem("freshGulitLanguage", lang);
+        updateLanguage();
+        showSuggestions();
     });
+}
 
-    showProducts();
-});
-
-
-productList.addEventListener("click", (event) => {
-    const button = event.target.closest(".add-button");
-
-    if (!button) return;
-
-    cart.push({
-        name: button.dataset.name,
-        am: button.dataset.amName,
-        price: Number(button.dataset.price)
+if (search) {
+    search.addEventListener("input", () => {
+        showProducts();
+        showSuggestions();
     });
+}
 
-    showCart();
-});
-
-$("cart-btn").addEventListener("click", () => {
-    $("cart").scrollIntoView({
-        behavior: "smooth"
+if (suggestions) {
+    document.addEventListener("click", (event) => {
+        if (
+            !event.target.closest(".search-box")
+        ) {
+            suggestions.hidden = true;
+        }
     });
-});
+}
 
-$("clear-cart").addEventListener("click", () => {
-    cart = [];
-    showCart();
-});
+if (categoryList) {
+    categoryList.addEventListener("click", (event) => {
+        const button = event.target.closest(".category");
+        if (!button) return;
+
+        category = button.dataset.category;
+
+        categoryButtons.forEach((item) => {
+            item.classList.toggle("active", item === button);
+        });
+
+        showProducts();
+    });
+}
+
+if (productList) {
+    productList.addEventListener("click", (event) => {
+        const button = event.target.closest(".add-button");
+        if (!button) return;
+
+        cart.push({
+            name: button.dataset.name,
+            am: button.dataset.amName || button.dataset.name,
+            price: Number(button.dataset.price)
+        });
+
+        saveCart();
+        showCart();
+    });
+}
+
+const clearCart = $("clear-cart");
+
+if (clearCart) {
+    clearCart.addEventListener("click", () => {
+        cart = [];
+        saveCart();
+        showCart();
+    });
+}
 
 updateLanguage();
+
+const signInForm = document.getElementById("sign-in-form");
+const registerForm = document.getElementById("register-form");
+const showRegister = document.getElementById("show-register");
+const showLogin = document.getElementById("show-login");
+
+showRegister?.addEventListener("click", function(e) {
+    e.preventDefault();
+    signInForm.hidden = true;
+    registerForm.hidden = false;
+});
+
+showLogin?.addEventListener("click", function(e) {
+    e.preventDefault();
+    registerForm.hidden = true;
+    signInForm.hidden = false;
+});
